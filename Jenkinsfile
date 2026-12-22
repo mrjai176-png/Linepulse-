@@ -6,7 +6,7 @@
         IMAGE_NAME     = "${DOCKER_USER}/linepulse"
         CONTAINER_NAME = 'linepulse-app'
         APP_PORT       = '2000'
-        NOTIFY_EMAIL   = 'your-email@gmail.com'
+        NOTIFY_EMAIL   = 'mrjai176@gmail.com'
     }
 
     stages {
