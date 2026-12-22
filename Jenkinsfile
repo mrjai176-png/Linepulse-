@@ -1,4 +1,4 @@
-pipeline {
+ pipeline {
     agent any
 
     environment {
@@ -6,6 +6,7 @@ pipeline {
         IMAGE_NAME     = "${DOCKER_USER}/linepulse"
         CONTAINER_NAME = 'linepulse-app'
         APP_PORT       = '2000'
+        NOTIFY_EMAIL   = 'your-email@gmail.com'
     }
 
     stages {
@@ -69,10 +70,14 @@ pipeline {
             sh 'docker image prune -f || true'
         }
         success {
-            echo "LinePulse build #${BUILD_NUMBER} deployed on port ${APP_PORT}."
+            mail to: "${NOTIFY_EMAIL}",
+                 subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 body: "LinePulse build #${env.BUILD_NUMBER} deployed successfully on port ${APP_PORT}.\n\nBuild URL: ${env.BUILD_URL}"
         }
         failure {
-            echo "Pipeline failed on build #${BUILD_NUMBER}."
+            mail to: "${NOTIFY_EMAIL}",
+                 subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 body: "LinePulse build #${env.BUILD_NUMBER} failed.\n\nCheck console logs: ${env.BUILD_URL}console"
         }
     }
 }
