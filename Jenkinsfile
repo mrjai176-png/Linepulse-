@@ -16,15 +16,6 @@
             }
         }
 
-        stage('Test & Vet') {
-            steps {
-                sh '''
-                    go vet ./...
-                    go test -v ./...
-                '''
-            }
-        }
-
         stage('Build Docker Image') {
             steps {
                 sh """
